@@ -1,1 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luma Studio</title>
 
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #080b12;
+    --card: #111722;
+    --border: #222c3a;
+    --text: #f4f6fb;
+    --muted: #9aa7b8;
+    --accent: #8b7cff;
+    --accent2: #51d6c2;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+header {
+    border-bottom: 1px solid var(--border);
+    background: rgba(8,11,18,0.95);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+}
+
+nav button {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 10px 18px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+nav button.active,
+nav button:hover {
+    background: #1b2232;
+    color: white;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 45px 24px;
+}
+
+.hero {
+    padding: 45px 0 55px;
+}
+
+.tag {
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 65px);
+    margin: 15px 0;
+    line-height: 1.15;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    font-size: 17px;
+}
+
+.section-title {
+    margin: 35px 0 25px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+}
+
+.section-title p {
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.member-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    transition: 0.25s;
+}
+
+.member-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.member-photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #252d42, #151b28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    overflow: hidden;
+}
+
+.member-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.placeholder {
+    font-size: 65px;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.member-card h3 {
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.role {
+    color: var(--accent2);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.member-description {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 13px;
+}
+
+.member-experience {
+    border-top: 1px solid var(--border);
+    margin-top: 16px;
+    padding-top: 14px;
+    color: #c5ceda;
+    font-size: 13px;
+}
+
+.announce-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.announce-label {
+    display: inline-block;
+    color: var(--accent2);
+    background: rgba(81,214,194,0.1);
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.announce-card h3 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.announce-date {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.announce-card p {
+    color: #c3ccda;
+}
+
+.contact {
+    margin-top: 65px;
+    background: linear-gradient(135deg, #171b30, #101924);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 35px;
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: 27px;
+}
+
+.contact p {
+    color: var(--muted);
+    margin: 8px 0 20px;
+}
+
+.email {
+    display: inline-block;
+    padding: 13px 24px;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 50px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+@media (max-width: 850px) {
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        padding: 30px 0;
+    }
+}
+
+@media (max-width: 560px) {
+    .navbar {
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+    }
+
+    nav button {
+        flex: 1;
+    }
+
+    .container {
+        padding: 25px 16px;
+    }
+
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .member-card {
+        padding: 18px;
+    }
+
+    .member-photo {
+        max-height: 350px;
+    }
+
+    .contact {
+        padding: 25px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="logo">Luma <span>Studio</span></div>
+
+        <nav>
+            <button class="active" onclick="showPage('home', this)">
+                Home
+            </button>
+
+            <button onclick="showPage('announce', this)">
+                Announce
+            </button>
+        </nav>
+    </div>
+</header>
+
+<!-- HOME PAGE -->
+
+<div id="home" class="page active">
+
+    <main class="container">
+
+        <section class="hero">
+            <div class="tag">Creative Media Team</div>
+
+            <h1>Welcome to<br>
+                <span>Luma Studio</span>
+            </h1>
+
+            <p>
+                We are a creative team working together to bring
+                ideas to life through storytelling, creativity,
+                technology and digital media.
+            </p>
+        </section>
+
+        <section>
+
+            <div class="section-title">
+                <h2>Meet Our Team</h2>
+                <p>The people behind Luma Studio.</p>
+            </div>
+
+            <div class="team-grid">
+
+                <!-- MEMBER 1 -->
+
+                <div class="member-card">
+
+                    <div class="member-photo">
+                        <div class="placeholder">LS</div>
+                    </div>
+
+                    <h3>Team Member Name</h3>
+
+                    <div class="role">
+                        Script Writer
+                    </div>
+
+                    <div class="member-description">
+                        Responsible for writing scripts,
+                        developing story ideas and creating
+                        engaging narratives.
+                    </div>
+
+                    <div class="member-experience">
+                        <strong>Experience & Skills</strong><br>
+                        Storytelling, Script Writing,
+                        Creative Writing
+                    </div>
+
+                </div>
+
+                <!-- MEMBER 2 -->
+
+                <div class="member-card">
+
+                    <div class="member-photo">
+                        <div class="placeholder">LS</div>
+                    </div>
+
+                    <h3>Team Member Name</h3>
+
+                    <div class="role">
+                        Video Editor
+                    </div>
+
+                    <div class="member-description">
+                        Responsible for editing videos,
+                        organizing scenes and creating
+                        the final visual presentation.
+                    </div>
+
+                    <div class="member-experience">
+                        <strong>Experience & Skills</strong><br>
+                        Video Editing, Visual Storytelling,
+                        Editing Software
+                    </div>
+
+                </div>
+
+                <!-- MEMBER 3 -->
+
+                <div class="member-card">
+
+                    <div class="member-photo">
+                        <div class="placeholder">LS</div>
+                    </div>
+
+                    <h3>Team Member Name</h3>
+
+                    <div class="role">
+                        Researcher
+                    </div>
+
+                    <div class="member-description">
+                        Responsible for research,
+                        gathering information and finding
+                        creative ideas for projects.
+                    </div>
+
+                    <div class="member-experience">
+                        <strong>Experience & Skills</strong><br>
+                        Research, Information Analysis,
+                        Idea Development
+                    </div>
+
+                </div>
+
+                <!-- MEMBER 4 -->
+
+                <div class="member-card">
+
+                    <div class="member-photo">
+                        <div class="placeholder">LS</div>
+                    </div>
+
+                    <h3>Team Member Name</h3>
+
+                    <div class="role">
+                        Voice Artist
+                    </div>
+
+                    <div class="member-description">
+                        Responsible for narration,
+                        voiceovers and delivering
+                        engaging audio performances.
+                    </div>
+
+                    <div class="member-experience">
+                        <strong>Experience & Skills</strong><br>
+                        Voiceover, Narration,
+                        Audio Performance
+                    </div>
+
+                </div>
+
+                <!-- MEMBER 5 -->
+
+                <div class="member-card">
+
+                    <div class="member-photo">
+                        <div class="placeholder">LS</div>
+                    </div>
+
+                    <h3>Team Member Name</h3>
+
+                    <div class="role">
+                        Graphic Designer
+                    </div>
+
+                    <div class="member-description">
+                        Responsible for creating visual
+                        designs, thumbnails and
+                        creative graphics.
+                    </div>
+
+                    <div class="member-experience">
+                        <strong>Experience & Skills</strong><br>
+                        Graphic Design, Thumbnail Design,
+                        Digital Creativity
+                    </div>
+
+                </div>
+
+                <!-- MEMBER 6 -->
+
+                <div class="member-card">
+
+                    <div class="member-photo">
+                        <div class="placeholder">LS</div>
+                    </div>
+
+                    <h3>Team Member Name</h3>
+
+                    <div class="role">
+                        Project Manager
+                    </div>
+
+                    <div class="member-description">
+                        Responsible for organizing projects,
+                        managing workflow and coordinating
+                        the team.
+                    </div>
+
+                    <div class="member-experience">
+                        <strong>Experience & Skills</strong><br>
+                        Project Planning, Team Coordination,
+                        Management
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT -->
+
+        <section class="contact">
+
+            <h2>Contact Luma Studio</h2>
+
+            <p>
+                For business inquiries, collaboration
+                or other questions, contact us.
+            </p>
+
+            <a class="email"
+               href="mailto:your-email@example.com">
+                ✉ Contact Us
+            </a>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- ANNOUNCE PAGE -->
+
+<div id="announce" class="page">
+
+    <main class="container">
+
+        <section class="hero">
+            <div class="tag">News & Updates</div>
+
+            <h1>Studio <span>Announcements</span></h1>
+
+            <p>
+                Official announcements, news and updates
+                from Luma Studio.
+            </p>
+        </section>
+
+        <section>
+
+            <div class="section-title">
+                <h2>Latest Announcements</h2>
+                <p>Updates from our team.</p>
+            </div>
+
+            <div class="announce-card">
+
+                <div class="announce-label">
+                    Welcome
+                </div>
+
+                <h3>Welcome to Luma Studio</h3>
+
+                <div class="announce-date">
+                    Official Studio Announcement
+                </div>
+
+                <p>
+                    Welcome to the official website of Luma Studio.
+                    This is where visitors can learn about our team
+                    and read official announcements and updates.
+                </p>
+
+            </div>
+
+            <div class="announce-card">
+
+                <div class="announce-label">
+                    Update
+                </div>
+
+                <h3>Website Launch</h3>
+
+                <div class="announce-date">
+                    Studio News
+                </div>
+
+                <p>
+                    Our official website is being developed.
+                    More updates and announcements will be
+                    shared here in the future.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<footer>
+    © 2026 Luma Studio. All rights reserved.
+</footer>
+
+<script>
+
+function showPage(pageId, button) {
+
+    document.querySelectorAll(".page").forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    document.querySelectorAll("nav button").forEach(function(btn) {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+</script>
+
+</body>
+</html>
