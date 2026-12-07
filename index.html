@@ -636,7 +636,13 @@ footer {
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     
 <script>
+const SUPABASE_URL = "https://gxgtnnovwlpppgdtbepg.supabase.co";
+const SUPABASE_KEY = "sb_publishable_uMxjXC3G6WB5jhBquWkVfA_98LHoAPm";
 
+const supabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
 function showPage(pageId, button) {
 
     document.querySelectorAll(".page").forEach(function(page) {
