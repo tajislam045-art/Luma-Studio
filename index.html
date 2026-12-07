@@ -1,669 +1,1018 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Luma Studio</title>
-
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
+* { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
-    --bg: #080b12;
-    --card: #111722;
-    --border: #222c3a;
-    --text: #f4f6fb;
-    --muted: #9aa7b8;
-    --accent: #8b7cff;
-    --accent2: #51d6c2;
+  --bg: #080b12;
+  --card: #111722;
+  --border: #222c3a;
+  --text: #f4f6fb;
+  --muted: #9aa7b8;
+  --accent: #8b7cff;
+  --accent2: #51d6c2;
+  --danger: #ff7272;
 }
-
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
 }
-
 header {
-    border-bottom: 1px solid var(--border);
-    background: rgba(8,11,18,0.95);
-    position: sticky;
-    top: 0;
-    z-index: 10;
+  border-bottom: 1px solid var(--border);
+  background: rgba(8,11,18,0.95);
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
-
 .navbar {
-    max-width: 1200px;
-    margin: auto;
-    padding: 18px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  max-width: 1200px;
+  margin: auto;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
-
-.logo {
-    font-size: 25px;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-.logo span {
-    color: var(--accent);
-}
-
-nav {
-    display: flex;
-    gap: 10px;
-}
-
+.logo { font-size: 25px; font-weight: bold; letter-spacing: 1px; }
+.logo span { color: var(--accent); }
+nav { display: flex; gap: 10px; }
 nav button {
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    padding: 10px 18px;
-    cursor: pointer;
-    border-radius: 8px;
-    font-size: 15px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 10px 18px;
+  cursor: pointer;
+  border-radius: 8px;
+  font-size: 15px;
 }
-
-nav button.active,
-nav button:hover {
-    background: #1b2232;
-    color: white;
-}
-
-.container {
-    max-width: 1200px;
-    margin: auto;
-    padding: 45px 24px;
-}
-
-.hero {
-    padding: 45px 0 55px;
-}
-
+nav button.active, nav button:hover { background: #1b2232; color: white; }
+.container { max-width: 1200px; margin: auto; padding: 45px 24px; }
+.hero { padding: 45px 0 55px; }
 .tag {
-    color: var(--accent2);
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    font-size: 12px;
-    font-weight: bold;
+  color: var(--accent2);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
 }
-
-.hero h1 {
-    font-size: clamp(36px, 6vw, 65px);
-    margin: 15px 0;
-    line-height: 1.15;
-}
-
-.hero h1 span {
-    color: var(--accent);
-}
-
-.hero p {
-    color: var(--muted);
-    max-width: 650px;
-    font-size: 17px;
-}
-
-.section-title {
-    margin: 35px 0 25px;
-}
-
-.section-title h2 {
-    font-size: 30px;
-}
-
-.section-title p {
-    color: var(--muted);
-    margin-top: 5px;
-}
-
-.team-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-}
-
+.hero h1 { font-size: clamp(36px, 6vw, 65px); margin: 15px 0; line-height: 1.15; }
+.hero h1 span { color: var(--accent); }
+.hero p { color: var(--muted); max-width: 650px; font-size: 17px; }
+.section-title { margin: 35px 0 25px; }
+.section-title h2 { font-size: 30px; }
+.section-title p { color: var(--muted); margin-top: 5px; }
+.team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .member-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 22px;
-    transition: 0.25s;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  transition: 0.25s;
 }
-
-.member-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--accent);
-}
-
+.member-card:hover { transform: translateY(-4px); border-color: var(--accent); }
 .member-photo {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #252d42, #151b28);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 18px;
-    overflow: hidden;
+  width: 100%; aspect-ratio: 1 / 1; border-radius: 12px;
+  background: linear-gradient(135deg, #252d42, #151b28);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 18px; overflow: hidden;
 }
-
-.member-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.placeholder {
-    font-size: 65px;
-    color: var(--accent);
-    font-weight: bold;
-}
-
-.member-card h3 {
-    font-size: 21px;
-    margin-bottom: 5px;
-}
-
-.role {
-    color: var(--accent2);
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.member-description {
-    color: var(--muted);
-    font-size: 14px;
-    margin-top: 13px;
-}
-
+.member-photo img { width: 100%; height: 100%; object-fit: cover; }
+.placeholder { font-size: 65px; color: var(--accent); font-weight: bold; }
+.member-card h3 { font-size: 21px; margin-bottom: 5px; }
+.role { color: var(--accent2); font-size: 14px; font-weight: bold; }
+.member-description { color: var(--muted); font-size: 14px; margin-top: 13px; white-space: pre-wrap; }
 .member-experience {
-    border-top: 1px solid var(--border);
-    margin-top: 16px;
-    padding-top: 14px;
-    color: #c5ceda;
-    font-size: 13px;
+  border-top: 1px solid var(--border); margin-top: 16px; padding-top: 14px;
+  color: #c5ceda; font-size: 13px; white-space: pre-wrap;
 }
-
 .announce-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 25px;
-    margin-bottom: 20px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 25px; margin-bottom: 20px;
 }
-
 .announce-label {
-    display: inline-block;
-    color: var(--accent2);
-    background: rgba(81,214,194,0.1);
-    padding: 5px 12px;
-    border-radius: 30px;
-    font-size: 12px;
-    margin-bottom: 12px;
+  display: inline-block; color: var(--accent2); background: rgba(81,214,194,0.1);
+  padding: 5px 12px; border-radius: 30px; font-size: 12px; margin-bottom: 12px;
 }
-
-.announce-card h3 {
-    font-size: 23px;
-    margin-bottom: 8px;
-}
-
-.announce-date {
-    color: var(--muted);
-    font-size: 13px;
-    margin-bottom: 14px;
-}
-
-.announce-card p {
-    color: #c3ccda;
-}
-
+.announce-card h3 { font-size: 23px; margin-bottom: 8px; }
+.announce-date { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+.announce-card p { color: #c3ccda; white-space: pre-wrap; }
 .contact {
-    margin-top: 65px;
-    background: linear-gradient(135deg, #171b30, #101924);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 35px;
-    text-align: center;
+  margin-top: 65px; background: linear-gradient(135deg, #171b30, #101924);
+  border: 1px solid var(--border); border-radius: 18px;
+  padding: 35px; text-align: center;
 }
-
-.contact h2 {
-    font-size: 27px;
-}
-
-.contact p {
-    color: var(--muted);
-    margin: 8px 0 20px;
-}
-
+.contact h2 { font-size: 27px; }
+.contact p { color: var(--muted); margin: 8px 0 20px; }
 .email {
-    display: inline-block;
-    padding: 13px 24px;
-    background: var(--accent);
-    color: white;
-    text-decoration: none;
-    border-radius: 9px;
-    font-weight: bold;
+  display: inline-block; padding: 13px 24px; background: var(--accent);
+  color: white; text-decoration: none; border-radius: 9px; font-weight: bold;
 }
-
 footer {
-    border-top: 1px solid var(--border);
-    text-align: center;
-    padding: 25px;
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 50px;
+  border-top: 1px solid var(--border); text-align: center; padding: 25px;
+  color: var(--muted); font-size: 13px; margin-top: 50px;
 }
-
-.page {
-    display: none;
+.footer-admin { display: inline-block; margin-top: 8px; color: #7f8ba0; font-size: 11px; text-decoration: none; }
+.footer-admin:hover { color: var(--accent2); text-decoration: underline; }
+.page { display: none; }
+.page.active { display: block; }
+.empty-state {
+  background: var(--card); border: 1px dashed var(--border); border-radius: 14px;
+  padding: 28px; color: var(--muted); text-align: center;
 }
-
-.page.active {
-    display: block;
+.status-message { margin-top: 12px; font-size: 13px; color: var(--accent2); min-height: 20px; }
+.status-message.error { color: var(--danger); }
+.admin-wrap { max-width: 1000px; margin: auto; }
+.admin-panel {
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+  padding: 26px; margin: 20px 0;
 }
-
+.admin-panel h2 { font-size: 23px; margin-bottom: 6px; }
+.admin-panel > p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+.admin-topbar { display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+.admin-topbar .tag { margin-bottom: 5px; }
+.admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.admin-form { display: grid; gap: 13px; }
+.form-field { display: grid; gap: 6px; }
+.form-field label { color: #d7deea; font-size: 13px; font-weight: bold; }
+.form-field input, .form-field textarea {
+  width: 100%; border: 1px solid var(--border); background: #0b111b; color: var(--text);
+  padding: 12px 13px; border-radius: 9px; font: inherit; font-size: 14px; outline: none;
+}
+.form-field input:focus, .form-field textarea:focus { border-color: var(--accent); }
+.form-field textarea { min-height: 105px; resize: vertical; }
+.form-help { color: var(--muted); font-size: 12px; }
+.btn {
+  border: 0; border-radius: 8px; padding: 11px 16px; cursor: pointer;
+  font-weight: bold; font-size: 13px; color: white; background: var(--accent);
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn-secondary { background: #273246; color: #e8edf7; }
+.btn-danger { background: #7e303d; }
+.btn-small { padding: 7px 11px; font-size: 12px; }
+.form-actions { display: flex; gap: 9px; flex-wrap: wrap; }
+.admin-list { display: grid; gap: 12px; margin-top: 18px; }
+.admin-list-item {
+  border: 1px solid var(--border); background: #0c121d; border-radius: 12px;
+  padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+.admin-list-main { min-width: 0; display: flex; align-items: center; gap: 13px; }
+.admin-thumb { width: 58px; height: 58px; flex: 0 0 58px; border-radius: 9px; object-fit: cover; background: #202a3b; }
+.admin-list-text { min-width: 0; }
+.admin-list-text strong { display: block; overflow-wrap: anywhere; }
+.admin-list-text small { color: var(--muted); display: block; overflow-wrap: anywhere; }
+.admin-list-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+.admin-announcement-item { align-items: flex-start; }
+.admin-announcement-item .admin-list-main { align-items: flex-start; }
+.admin-announcement-item .admin-thumb { display: none; }
+.hidden { display: none !important; }
+.login-card { max-width: 470px; margin: 25px auto; }
+.login-card .admin-panel { padding: 30px; }
+.login-title { text-align: center; margin-bottom: 22px; }
+.login-title .logo { display: inline-block; margin-bottom: 12px; }
+.text-link { background: none; border: 0; color: var(--accent2); cursor: pointer; font-size: 13px; text-decoration: underline; }
+.back-link { display: inline-block; margin-top: 16px; color: var(--muted); background: none; border: 0; cursor: pointer; font-size: 13px; }
+.admin-note { border: 1px solid var(--border); border-radius: 10px; padding: 12px; color: var(--muted); font-size: 12px; margin-top: 12px; }
 @media (max-width: 850px) {
-    .team-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .hero {
-        padding: 30px 0;
-    }
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero { padding: 30px 0; }
+  .admin-grid { grid-template-columns: 1fr; }
 }
-
 @media (max-width: 560px) {
-    .navbar {
-        padding: 15px;
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    nav {
-        width: 100%;
-        justify-content: center;
-    }
-
-    nav button {
-        flex: 1;
-    }
-
-    .container {
-        padding: 25px 16px;
-    }
-
-    .team-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .member-card {
-        padding: 18px;
-    }
-
-    .member-photo {
-        max-height: 350px;
-    }
-
-    .contact {
-        padding: 25px 15px;
-    }
+  .navbar { padding: 15px; flex-direction: column; gap: 15px; }
+  nav { width: 100%; justify-content: center; }
+  nav button { flex: 1; }
+  .container { padding: 25px 16px; }
+  .team-grid { grid-template-columns: 1fr; }
+  .member-card { padding: 18px; }
+  .member-photo { max-height: 350px; }
+  .contact { padding: 25px 15px; }
+  .admin-panel { padding: 18px; }
+  .admin-list-item { align-items: flex-start; flex-direction: column; }
+  .admin-list-actions { width: 100%; }
 }
 </style>
 </head>
-
 <body>
-
 <header>
-    <div class="navbar">
-        <div class="logo">Luma <span>Studio</span></div>
-
-        <nav>
-            <button class="active" onclick="showPage('home', this)">
-                Home
-            </button>
-
-            <button onclick="showPage('announce', this)">
-                Announce
-            </button>
-        </nav>
-    </div>
+  <div class="navbar">
+    <div class="logo">Luma <span>Studio</span></div>
+    <nav>
+      <button class="active" type="button" onclick="showPage('home', this)">Home</button>
+      <button type="button" onclick="showPage('announce', this)">Announce</button>
+    </nav>
+  </div>
 </header>
 
 <!-- HOME PAGE -->
-
 <div id="home" class="page active">
-
-    <main class="container">
-
-        <section class="hero">
-            <div class="tag">Creative Media Team</div>
-
-            <h1>Welcome to<br>
-                <span>Luma Studio</span>
-            </h1>
-
-            <p>
-                We are a creative team working together to bring
-                ideas to life through storytelling, creativity,
-                technology and digital media.
-            </p>
-        </section>
-
-        <section>
-
-            <div class="section-title">
-                <h2>Meet Our Team</h2>
-                <p>The people behind Luma Studio.</p>
-            </div>
-
-            <div class="team-grid">
-
-                <!-- MEMBER 1 -->
-
-                <div class="member-card">
-
-                    <div class="member-photo">
-                        <div class="placeholder">LS</div>
-                    </div>
-
-                    <h3>Team Member Name</h3>
-
-                    <div class="role">
-                        Script Writer
-                    </div>
-
-                    <div class="member-description">
-                        Responsible for writing scripts,
-                        developing story ideas and creating
-                        engaging narratives.
-                    </div>
-
-                    <div class="member-experience">
-                        <strong>Experience & Skills</strong><br>
-                        Storytelling, Script Writing,
-                        Creative Writing
-                    </div>
-
-                </div>
-
-                <!-- MEMBER 2 -->
-
-                <div class="member-card">
-
-                    <div class="member-photo">
-                        <div class="placeholder">LS</div>
-                    </div>
-
-                    <h3>Team Member Name</h3>
-
-                    <div class="role">
-                        Video Editor
-                    </div>
-
-                    <div class="member-description">
-                        Responsible for editing videos,
-                        organizing scenes and creating
-                        the final visual presentation.
-                    </div>
-
-                    <div class="member-experience">
-                        <strong>Experience & Skills</strong><br>
-                        Video Editing, Visual Storytelling,
-                        Editing Software
-                    </div>
-
-                </div>
-
-                <!-- MEMBER 3 -->
-
-                <div class="member-card">
-
-                    <div class="member-photo">
-                        <div class="placeholder">LS</div>
-                    </div>
-
-                    <h3>Team Member Name</h3>
-
-                    <div class="role">
-                        Researcher
-                    </div>
-
-                    <div class="member-description">
-                        Responsible for research,
-                        gathering information and finding
-                        creative ideas for projects.
-                    </div>
-
-                    <div class="member-experience">
-                        <strong>Experience & Skills</strong><br>
-                        Research, Information Analysis,
-                        Idea Development
-                    </div>
-
-                </div>
-
-                <!-- MEMBER 4 -->
-
-                <div class="member-card">
-
-                    <div class="member-photo">
-                        <div class="placeholder">LS</div>
-                    </div>
-
-                    <h3>Team Member Name</h3>
-
-                    <div class="role">
-                        Voice Artist
-                    </div>
-
-                    <div class="member-description">
-                        Responsible for narration,
-                        voiceovers and delivering
-                        engaging audio performances.
-                    </div>
-
-                    <div class="member-experience">
-                        <strong>Experience & Skills</strong><br>
-                        Voiceover, Narration,
-                        Audio Performance
-                    </div>
-
-                </div>
-
-                <!-- MEMBER 5 -->
-
-                <div class="member-card">
-
-                    <div class="member-photo">
-                        <div class="placeholder">LS</div>
-                    </div>
-
-                    <h3>Team Member Name</h3>
-
-                    <div class="role">
-                        Graphic Designer
-                    </div>
-
-                    <div class="member-description">
-                        Responsible for creating visual
-                        designs, thumbnails and
-                        creative graphics.
-                    </div>
-
-                    <div class="member-experience">
-                        <strong>Experience & Skills</strong><br>
-                        Graphic Design, Thumbnail Design,
-                        Digital Creativity
-                    </div>
-
-                </div>
-
-                <!-- MEMBER 6 -->
-
-                <div class="member-card">
-
-                    <div class="member-photo">
-                        <div class="placeholder">LS</div>
-                    </div>
-
-                    <h3>Team Member Name</h3>
-
-                    <div class="role">
-                        Project Manager
-                    </div>
-
-                    <div class="member-description">
-                        Responsible for organizing projects,
-                        managing workflow and coordinating
-                        the team.
-                    </div>
-
-                    <div class="member-experience">
-                        <strong>Experience & Skills</strong><br>
-                        Project Planning, Team Coordination,
-                        Management
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- CONTACT -->
-
-        <section class="contact">
-
-            <h2>Contact Luma Studio</h2>
-
-            <p>
-                For business inquiries, collaboration
-                or other questions, contact us.
-            </p>
-
-            <a class="email"
-               href="mailto:your-email@example.com">
-                ✉ Contact Us
-            </a>
-
-        </section>
-
-    </main>
-
+  <main class="container">
+    <section class="hero">
+      <div class="tag">Creative Media Team</div>
+      <h1>Welcome to<br><span>Luma Studio</span></h1>
+      <p>We are a creative team working together to bring ideas to life through storytelling, creativity, technology and digital media.</p>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Meet Our Team</h2>
+        <p>The people behind Luma Studio.</p>
+      </div>
+      <div id="team-grid" class="team-grid">
+        <div class="empty-state">Loading team members...</div>
+      </div>
+    </section>
+
+    <section class="contact">
+      <h2>Contact Luma Studio</h2>
+      <p>For business inquiries, collaboration or other questions, contact us.</p>
+      <a class="email" href="mailto:tajislam045@gmail.com">✉ Contact Us</a>
+    </section>
+  </main>
 </div>
 
-<!-- ANNOUNCE PAGE -->
-
+<!-- ANNOUNCEMENTS PAGE -->
 <div id="announce" class="page">
+  <main class="container">
+    <section class="hero">
+      <div class="tag">News &amp; Updates</div>
+      <h1>Studio <span>Announcements</span></h1>
+      <p>Official announcements, news and updates from Luma Studio.</p>
+    </section>
+    <section>
+      <div class="section-title">
+        <h2>Latest Announcements</h2>
+        <p>Updates from our team.</p>
+      </div>
+      <div id="public-announcements">
+        <div class="empty-state">Loading announcements...</div>
+      </div>
+    </section>
+  </main>
+</div>
 
-    <main class="container">
+<!-- ADMIN LOGIN PAGE -->
+<div id="admin-login" class="page">
+  <main class="container login-card">
+    <section class="admin-panel">
+      <div class="login-title">
+        <div class="logo">Luma <span>Studio</span></div>
+        <div class="tag">Administrator Access</div>
+        <h2 style="margin-top:8px">Admin Login</h2>
+        <p style="color:var(--muted);font-size:13px">Sign in to manage the Luma Studio website.</p>
+      </div>
+      <form id="admin-login-form" class="admin-form">
+        <div class="form-field">
+          <label for="admin-email">Email Address</label>
+          <input id="admin-email" type="email" autocomplete="username" value="tajislam045@gmail.com" required>
+        </div>
+        <div class="form-field">
+          <label for="admin-password">Password</label>
+          <input id="admin-password" type="password" autocomplete="current-password" required>
+        </div>
+        <button id="login-submit" class="btn" type="submit">Login</button>
+        <div id="login-message" class="status-message" role="status"></div>
+      </form>
+      <div style="text-align:center;margin-top:12px">
+        <button class="text-link" type="button" onclick="openPasswordResetRequest()">Forgot Password?</button>
+      </div>
+      <div class="admin-note">This area is restricted to the authorized Luma Studio administrator.</div>
+      <div style="text-align:center"><button class="back-link" type="button" onclick="showPage('home')">← Back to website</button></div>
+    </section>
+  </main>
+</div>
 
-        <section class="hero">
-            <div class="tag">News & Updates</div>
+<!-- PASSWORD RESET PAGE -->
+<div id="admin-reset" class="page">
+  <main class="container login-card">
+    <section class="admin-panel">
+      <div class="login-title">
+        <div class="logo">Luma <span>Studio</span></div>
+        <div class="tag">Account Recovery</div>
+        <h2 id="reset-heading" style="margin-top:8px">Reset Admin Password</h2>
+        <p id="reset-description" style="color:var(--muted);font-size:13px">Enter your administrator email to receive a password reset link.</p>
+      </div>
+      <form id="reset-request-form" class="admin-form">
+        <div class="form-field">
+          <label for="reset-email">Admin Email</label>
+          <input id="reset-email" type="email" autocomplete="email" value="tajislam045@gmail.com" required>
+        </div>
+        <button id="reset-request-submit" class="btn" type="submit">Send Reset Link</button>
+      </form>
+      <form id="reset-password-form" class="admin-form hidden">
+        <div class="form-field">
+          <label for="new-admin-password">New Password</label>
+          <input id="new-admin-password" type="password" autocomplete="new-password" minlength="8" required>
+        </div>
+        <div class="form-field">
+          <label for="confirm-admin-password">Confirm New Password</label>
+          <input id="confirm-admin-password" type="password" autocomplete="new-password" minlength="8" required>
+        </div>
+        <button id="reset-password-submit" class="btn" type="submit">Save New Password</button>
+      </form>
+      <div id="reset-message" class="status-message" role="status"></div>
+      <div style="text-align:center"><button class="back-link" type="button" onclick="showPage('admin-login')">← Back to Admin Login</button></div>
+    </section>
+  </main>
+</div>
 
-            <h1>Studio <span>Announcements</span></h1>
+<!-- ADMIN DASHBOARD -->
+<div id="admin-dashboard" class="page">
+  <main class="container admin-wrap">
+    <section class="hero" style="padding-bottom:20px">
+      <div class="admin-topbar">
+        <div>
+          <div class="tag">Luma Studio Administration</div>
+          <h1 style="font-size:clamp(32px,5vw,48px);margin:8px 0">Admin <span style="color:var(--accent)">Dashboard</span></h1>
+          <p style="color:var(--muted);font-size:14px">Manage team members and official announcements.</p>
+        </div>
+        <button id="admin-logout" class="btn btn-secondary" type="button">Logout</button>
+      </div>
+    </section>
 
-            <p>
-                Official announcements, news and updates
-                from Luma Studio.
-            </p>
-        </section>
+    <section class="admin-panel">
+      <h2>Team Member Management</h2>
+      <p>Add, edit or remove Luma Studio team members.</p>
+      <form id="member-form" class="admin-form">
+        <div class="admin-grid">
+          <div class="form-field">
+            <label for="member-name">Member Name *</label>
+            <input id="member-name" type="text" maxlength="120" required>
+          </div>
+          <div class="form-field">
+            <label for="member-role">Role / Position</label>
+            <input id="member-role" type="text" maxlength="120" placeholder="e.g. Video Editor">
+          </div>
+        </div>
+        <div class="admin-grid">
+          <div class="form-field">
+            <label for="member-description">Description</label>
+            <textarea id="member-description" placeholder="Member introduction and responsibilities"></textarea>
+          </div>
+          <div class="form-field">
+            <label for="member-skills">Experience &amp; Skills</label>
+            <textarea id="member-skills" placeholder="Experience, skills and tools"></textarea>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="member-photo">Member Photo <span id="photo-required-mark">*</span></label>
+          <input id="member-photo" type="file" accept="image/*">
+          <div class="form-help">Image only; maximum file size 12 MB. A photo is required when adding a new member. Leave empty when editing to keep the current photo.</div>
+        </div>
+        <div class="form-actions">
+          <button id="member-submit" class="btn" type="submit">Add Team Member</button>
+          <button id="member-cancel-edit" class="btn btn-secondary hidden" type="button">Cancel Edit</button>
+        </div>
+        <div id="member-form-message" class="status-message" role="status"></div>
+      </form>
+      <div class="section-title" style="margin:28px 0 12px"><h2 style="font-size:19px">Current Team Members</h2></div>
+      <div id="admin-members-list" class="admin-list"><div class="empty-state">Loading team members...</div></div>
+    </section>
 
-        <section>
-
-            <div class="section-title">
-                <h2>Latest Announcements</h2>
-                <p>Updates from our team.</p>
-            </div>
-
-            <div class="announce-card">
-
-                <div class="announce-label">
-                    Welcome
-                </div>
-
-                <h3>Welcome to Luma Studio</h3>
-
-                <div class="announce-date">
-                    Official Studio Announcement
-                </div>
-
-                <p>
-                    Welcome to the official website of Luma Studio.
-                    This is where visitors can learn about our team
-                    and read official announcements and updates.
-                </p>
-
-            </div>
-
-            <div class="announce-card">
-
-                <div class="announce-label">
-                    Update
-                </div>
-
-                <h3>Website Launch</h3>
-
-                <div class="announce-date">
-                    Studio News
-                </div>
-
-                <p>
-                    Our official website is being developed.
-                    More updates and announcements will be
-                    shared here in the future.
-                </p>
-
-            </div>
-
-        </section>
-
-    </main>
-
+    <section class="admin-panel">
+      <h2>Announcement Management</h2>
+      <p>Create, edit or delete official studio announcements. Publication date and time are generated automatically when an announcement is first published.</p>
+      <form id="announcement-form" class="admin-form">
+        <div class="admin-grid">
+          <div class="form-field">
+            <label for="announcement-label">Label *</label>
+            <input id="announcement-label" type="text" maxlength="60" placeholder="e.g. Welcome, Update, News" required>
+          </div>
+          <div class="form-field">
+            <label for="announcement-title">Title *</label>
+            <input id="announcement-title" type="text" maxlength="180" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="announcement-content">Content *</label>
+          <textarea id="announcement-content" required></textarea>
+        </div>
+        <div class="form-actions">
+          <button id="announcement-submit" class="btn" type="submit">Publish Announcement</button>
+          <button id="announcement-cancel-edit" class="btn btn-secondary hidden" type="button">Cancel Edit</button>
+        </div>
+        <div id="announcement-form-message" class="status-message" role="status"></div>
+      </form>
+      <div class="section-title" style="margin:28px 0 12px"><h2 style="font-size:19px">Published Announcements</h2></div>
+      <div id="admin-announcements-list" class="admin-list"><div class="empty-state">Loading announcements...</div></div>
+    </section>
+  </main>
 </div>
 
 <footer>
-    © 2026 Luma Studio. All rights reserved.
+  <div>© 2026 Luma Studio. All rights reserved.</div>
+  <a class="footer-admin" href="#admin-login" onclick="openAdminLogin(event)">Admin Login</a>
 </footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    
 <script>
+// Public project configuration. Never place a Supabase service_role or secret key here.
 const SUPABASE_URL = "https://gxgtnnovwlpppgdtbepg.supabase.co";
 const SUPABASE_KEY = "sb_publishable_uMxjXC3G6WB5jhBquWkVfA_98LHoAPm";
+const ADMIN_UID = "9a1980c0-e6a1-484c-a7bb-dcf8462f6c76";
+const ADMIN_EMAIL = "tajislam045@gmail.com";
+const SITE_URL = "https://tajislam045-art.github.io/Luma-Studio/";
+const PHOTO_BUCKET = "member photos";
+const PHOTO_MAX_BYTES = 12 * 1024 * 1024;
 
-const supabase = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+  auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
+});
+
+let currentAdmin = null;
+let memberCache = [];
+let announcementCache = [];
+let editingMemberId = null;
+let editingAnnouncementId = null;
+
 function showPage(pageId, button) {
-
-    document.querySelectorAll(".page").forEach(function(page) {
-        page.classList.remove("active");
-    });
-
-    document.getElementById(pageId).classList.add("active");
-
-    document.querySelectorAll("nav button").forEach(function(btn) {
-        btn.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+  document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+  const target = document.getElementById(pageId);
+  if (target) target.classList.add("active");
+  document.querySelectorAll("nav button").forEach(btn => btn.classList.remove("active"));
+  if (button && button.closest("nav")) button.classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-</script>
+function openAdminLogin(event) {
+  if (event) event.preventDefault();
+  if (currentAdmin && currentAdmin.id === ADMIN_UID) {
+    showPage("admin-dashboard");
+    loadAdminDashboard();
+  } else {
+    showPage("admin-login");
+  }
+}
 
+function openPasswordResetRequest() {
+  document.getElementById("reset-request-form").classList.remove("hidden");
+  document.getElementById("reset-password-form").classList.add("hidden");
+  document.getElementById("reset-heading").textContent = "Reset Admin Password";
+  document.getElementById("reset-description").textContent = "Enter your administrator email to receive a password reset link.";
+  setMessage("reset-message", "");
+  showPage("admin-reset");
+}
+
+function setMessage(id, message, isError = false) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = message || "";
+  el.classList.toggle("error", !!isError);
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+
+function formatDate(dateValue) {
+  if (!dateValue) return "Publication date unavailable";
+  const date = new Date(dateValue);
+  if (Number.isNaN(date.getTime())) return "Publication date unavailable";
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric", month: "long", year: "numeric"
+  }).format(date);
+}
+
+function splitBio(bio) {
+  const text = String(bio || "");
+  const match = text.match(/^Description:\s*([\s\S]*?)\n\s*Experience & Skills:\s*([\s\S]*)$/i);
+  if (match) return { description: match[1].trim(), skills: match[2].trim() };
+  return { description: text.trim(), skills: "" };
+}
+
+function joinBio(description, skills) {
+  return "Description:\n" + String(description || "").trim() +
+    "\n\nExperience & Skills:\n" + String(skills || "").trim();
+}
+
+async function loadPublicTeam() {
+  const grid = document.getElementById("team-grid");
+  const { data, error } = await supabase
+    .from("Employees")
+    .select("id, name, photo_url, role, bio")
+    .order("name", { ascending: true });
+  if (error) {
+    grid.innerHTML = '<div class="empty-state">Team information is temporarily unavailable. Please try again later.</div>';
+    console.error("Load team error:", error.message);
+    return;
+  }
+  if (!data || data.length === 0) {
+    grid.innerHTML = '<div class="empty-state">Our team information will be updated soon.</div>';
+    return;
+  }
+  grid.innerHTML = data.map(member => {
+    const bio = splitBio(member.bio);
+    const initials = String(member.name || "LS").trim().split(/\s+/).slice(0, 2).map(part => part[0] || "").join("").toUpperCase();
+    return `
+      <article class="member-card">
+        <div class="member-photo">
+          ${member.photo_url ? `<img src="${escapeHTML(member.photo_url)}" alt="${escapeHTML(member.name)}" loading="lazy">` : `<div class="placeholder">${escapeHTML(initials || "LS")}</div>`}
+        </div>
+        <h3>${escapeHTML(member.name)}</h3>
+        ${member.role ? `<div class="role">${escapeHTML(member.role)}</div>` : ""}
+        ${bio.description ? `<div class="member-description">${escapeHTML(bio.description)}</div>` : ""}
+        ${bio.skills ? `<div class="member-experience"><strong>Experience &amp; Skills</strong><br>${escapeHTML(bio.skills)}</div>` : ""}
+      </article>`;
+  }).join("");
+}
+
+async function loadPublicAnnouncements() {
+  const container = document.getElementById("public-announcements");
+  const { data, error } = await supabase
+    .from("announcements")
+    .select("id, label, title, content, published_at")
+    .order("published_at", { ascending: false });
+  if (error) {
+    container.innerHTML = '<div class="empty-state">Announcements are temporarily unavailable. Please try again later.</div>';
+    console.error("Load announcements error:", error.message);
+    return;
+  }
+  if (!data || data.length === 0) {
+    container.innerHTML = '<div class="empty-state">There are no announcements yet. Please check back for studio updates.</div>';
+    return;
+  }
+  container.innerHTML = data.map(item => `
+    <article class="announce-card">
+      <div class="announce-label">${escapeHTML(item.label)}</div>
+      <h3>${escapeHTML(item.title)}</h3>
+      <div class="announce-date">Published: ${escapeHTML(formatDate(item.published_at))}</div>
+      <p>${escapeHTML(item.content)}</p>
+    </article>`).join("");
+}
+
+function storagePathFromPublicUrl(publicUrl) {
+  try {
+    const parsed = new URL(publicUrl);
+    const marker = "/storage/v1/object/public/";
+    const index = parsed.pathname.indexOf(marker);
+    if (index === -1) return null;
+    const remainder = decodeURIComponent(parsed.pathname.slice(index + marker.length));
+    const bucketPrefix = PHOTO_BUCKET + "/";
+    if (!remainder.startsWith(bucketPrefix)) return null;
+    return remainder.slice(bucketPrefix.length);
+  } catch (_) {
+    return null;
+  }
+}
+
+function safeFileName(name) {
+  return String(name || "photo").replace(/[^a-zA-Z0-9._-]+/g, "_").slice(-100) || "photo";
+}
+
+async function uploadMemberPhoto(file) {
+  if (!file) throw new Error("Please choose a member photo.");
+  if (!file.type || !file.type.startsWith("image/")) throw new Error("Please select an image file.");
+  if (file.size > PHOTO_MAX_BYTES) throw new Error("Image must be 12 MB or smaller.");
+  const path = "members/" + crypto.randomUUID() + "-" + safeFileName(file.name);
+  const { error: uploadError } = await supabase.storage.from(PHOTO_BUCKET).upload(path, file, {
+    cacheControl: "3600", upsert: false, contentType: file.type
+  });
+  if (uploadError) throw uploadError;
+  const { data } = supabase.storage.from(PHOTO_BUCKET).getPublicUrl(path);
+  if (!data || !data.publicUrl) {
+    await supabase.storage.from(PHOTO_BUCKET).remove([path]);
+    throw new Error("Photo uploaded, but its public URL could not be generated.");
+  }
+  return { path, publicUrl: data.publicUrl };
+}
+
+async function removePhotoByUrl(publicUrl) {
+  const path = storagePathFromPublicUrl(publicUrl);
+  if (!path) return { skipped: true };
+  const { error } = await supabase.storage.from(PHOTO_BUCKET).remove([path]);
+  if (error) throw error;
+  return { removed: true };
+}
+
+async function requireAdminSession() {
+  const { data, error } = await supabase.auth.getSession();
+  if (error) throw error;
+  if (!data.session || data.session.user.id !== ADMIN_UID) {
+    throw new Error("Admin authorization is required. Please sign in with the authorized administrator account.");
+  }
+  currentAdmin = data.session.user;
+  return data.session;
+}
+
+async function loadAdminDashboard() {
+  if (!currentAdmin || currentAdmin.id !== ADMIN_UID) return;
+  await Promise.all([loadAdminMembers(), loadAdminAnnouncements()]);
+}
+
+async function loadAdminMembers() {
+  const list = document.getElementById("admin-members-list");
+  const { data, error } = await supabase
+    .from("Employees")
+    .select("id, name, photo_url, role, bio")
+    .order("name", { ascending: true });
+  if (error) {
+    list.innerHTML = `<div class="empty-state">Could not load team members: ${escapeHTML(error.message)}</div>`;
+    return;
+  }
+  memberCache = data || [];
+  if (!memberCache.length) {
+    list.innerHTML = '<div class="empty-state">No team members have been added yet.</div>';
+    return;
+  }
+  list.innerHTML = memberCache.map(member => `
+    <div class="admin-list-item">
+      <div class="admin-list-main">
+        ${member.photo_url ? `<img class="admin-thumb" src="${escapeHTML(member.photo_url)}" alt="">` : '<div class="admin-thumb"></div>'}
+        <div class="admin-list-text"><strong>${escapeHTML(member.name)}</strong><small>${escapeHTML(member.role || "No role specified")}</small></div>
+      </div>
+      <div class="admin-list-actions">
+        <button class="btn btn-secondary btn-small" type="button" data-member-action="edit" data-id="${escapeHTML(member.id)}">Edit</button>
+        <button class="btn btn-danger btn-small" type="button" data-member-action="delete" data-id="${escapeHTML(member.id)}">Delete</button>
+      </div>
+    </div>`).join("");
+}
+
+async function loadAdminAnnouncements() {
+  const list = document.getElementById("admin-announcements-list");
+  const { data, error } = await supabase
+    .from("announcements")
+    .select("id, label, title, content, published_at")
+    .order("published_at", { ascending: false });
+  if (error) {
+    list.innerHTML = `<div class="empty-state">Could not load announcements: ${escapeHTML(error.message)}</div>`;
+    return;
+  }
+  announcementCache = data || [];
+  if (!announcementCache.length) {
+    list.innerHTML = '<div class="empty-state">No announcements have been published yet.</div>';
+    return;
+  }
+  list.innerHTML = announcementCache.map(item => `
+    <div class="admin-list-item admin-announcement-item">
+      <div class="admin-list-main">
+        <div class="admin-list-text"><strong>${escapeHTML(item.title)}</strong><small>${escapeHTML(item.label)} · Published ${escapeHTML(formatDate(item.published_at))}</small><small>${escapeHTML(item.content)}</small></div>
+      </div>
+      <div class="admin-list-actions">
+        <button class="btn btn-secondary btn-small" type="button" data-announcement-action="edit" data-id="${escapeHTML(item.id)}">Edit</button>
+        <button class="btn btn-danger btn-small" type="button" data-announcement-action="delete" data-id="${escapeHTML(item.id)}">Delete</button>
+      </div>
+    </div>`).join("");
+}
+
+function resetMemberForm() {
+  editingMemberId = null;
+  document.getElementById("member-form").reset();
+  document.getElementById("member-submit").textContent = "Add Team Member";
+  document.getElementById("member-cancel-edit").classList.add("hidden");
+  document.getElementById("photo-required-mark").textContent = "*";
+  document.getElementById("member-photo").required = true;
+  setMessage("member-form-message", "");
+}
+
+function beginMemberEdit(id) {
+  const member = memberCache.find(item => item.id === id);
+  if (!member) return;
+  const bio = splitBio(member.bio);
+  editingMemberId = member.id;
+  document.getElementById("member-name").value = member.name || "";
+  document.getElementById("member-role").value = member.role || "";
+  document.getElementById("member-description").value = bio.description;
+  document.getElementById("member-skills").value = bio.skills;
+  document.getElementById("member-photo").value = "";
+  document.getElementById("member-photo").required = false;
+  document.getElementById("photo-required-mark").textContent = "(optional while editing)";
+  document.getElementById("member-submit").textContent = "Save Member Changes";
+  document.getElementById("member-cancel-edit").classList.remove("hidden");
+  setMessage("member-form-message", "Editing " + member.name + ". Choose a new photo only if you want to replace the current one.");
+  document.getElementById("member-form").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function handleMemberSubmit(event) {
+  event.preventDefault();
+  const button = document.getElementById("member-submit");
+  button.disabled = true;
+  setMessage("member-form-message", "Saving team member...");
+  let uploaded = null;
+  try {
+    await requireAdminSession();
+    const name = document.getElementById("member-name").value.trim();
+    const role = document.getElementById("member-role").value.trim();
+    const description = document.getElementById("member-description").value.trim();
+    const skills = document.getElementById("member-skills").value.trim();
+    const file = document.getElementById("member-photo").files[0];
+    if (!name) throw new Error("Member name is required.");
+
+    if (editingMemberId) {
+      const existing = memberCache.find(item => item.id === editingMemberId);
+      if (!existing) throw new Error("The selected team member could not be found. Refresh the dashboard and try again.");
+      const updateData = { name, role: role || null, bio: joinBio(description, skills) };
+      if (file) {
+        uploaded = await uploadMemberPhoto(file);
+        updateData.photo_url = uploaded.publicUrl;
+      }
+      const { error } = await supabase.from("Employees").update(updateData).eq("id", editingMemberId);
+      if (error) {
+        if (uploaded) await supabase.storage.from(PHOTO_BUCKET).remove([uploaded.path]);
+        throw error;
+      }
+      let cleanupWarning = "";
+      if (uploaded && existing.photo_url) {
+        try { await removePhotoByUrl(existing.photo_url); }
+        catch (cleanupError) { cleanupWarning = " Member details were saved, but the previous image could not be removed from Storage."; console.error(cleanupError); }
+      }
+      resetMemberForm();
+      setMessage("member-form-message", "Team member updated successfully." + cleanupWarning, !!cleanupWarning);
+    } else {
+      if (!file) throw new Error("Please choose a photo for the new team member.");
+      uploaded = await uploadMemberPhoto(file);
+      const { error } = await supabase.from("Employees").insert({
+        name, photo_url: uploaded.publicUrl, role: role || null, bio: joinBio(description, skills)
+      });
+      if (error) {
+        await supabase.storage.from(PHOTO_BUCKET).remove([uploaded.path]);
+        throw error;
+      }
+      resetMemberForm();
+      setMessage("member-form-message", "New team member added successfully.");
+    }
+    await Promise.all([loadAdminMembers(), loadPublicTeam()]);
+  } catch (error) {
+    setMessage("member-form-message", error.message || "Could not save team member.", true);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function handleMemberListClick(event) {
+  const button = event.target.closest("button[data-member-action]");
+  if (!button) return;
+  const id = button.dataset.id;
+  if (button.dataset.memberAction === "edit") {
+    beginMemberEdit(id);
+    return;
+  }
+  if (button.dataset.memberAction === "delete") {
+    const member = memberCache.find(item => item.id === id);
+    if (!member || !confirm(`Delete team member "${member.name}"? This action cannot be undone.`)) return;
+    button.disabled = true;
+    try {
+      await requireAdminSession();
+      const { error } = await supabase.from("Employees").delete().eq("id", id);
+      if (error) throw error;
+      let warning = "";
+      if (member.photo_url) {
+        try { await removePhotoByUrl(member.photo_url); }
+        catch (cleanupError) { warning = " The member was deleted, but the photo could not be removed from Storage."; console.error(cleanupError); }
+      }
+      if (editingMemberId === id) resetMemberForm();
+      await Promise.all([loadAdminMembers(), loadPublicTeam()]);
+      setMessage("member-form-message", "Team member deleted." + warning, !!warning);
+    } catch (error) {
+      setMessage("member-form-message", error.message || "Could not delete team member.", true);
+    } finally {
+      button.disabled = false;
+    }
+  }
+}
+
+function resetAnnouncementForm() {
+  editingAnnouncementId = null;
+  document.getElementById("announcement-form").reset();
+  document.getElementById("announcement-submit").textContent = "Publish Announcement";
+  document.getElementById("announcement-cancel-edit").classList.add("hidden");
+  setMessage("announcement-form-message", "");
+}
+
+function beginAnnouncementEdit(id) {
+  const item = announcementCache.find(entry => entry.id === id);
+  if (!item) return;
+  editingAnnouncementId = item.id;
+  document.getElementById("announcement-label").value = item.label || "";
+  document.getElementById("announcement-title").value = item.title || "";
+  document.getElementById("announcement-content").value = item.content || "";
+  document.getElementById("announcement-submit").textContent = "Save Announcement Changes";
+  document.getElementById("announcement-cancel-edit").classList.remove("hidden");
+  setMessage("announcement-form-message", "Editing announcement. Its original publication date will be kept.");
+  document.getElementById("announcement-form").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function handleAnnouncementSubmit(event) {
+  event.preventDefault();
+  const button = document.getElementById("announcement-submit");
+  button.disabled = true;
+  setMessage("announcement-form-message", "Saving announcement...");
+  try {
+    await requireAdminSession();
+    const label = document.getElementById("announcement-label").value.trim();
+    const title = document.getElementById("announcement-title").value.trim();
+    const content = document.getElementById("announcement-content").value.trim();
+    if (!label || !title || !content) throw new Error("Label, title and content are all required.");
+    let error;
+    if (editingAnnouncementId) {
+      ({ error } = await supabase.from("announcements").update({ label, title, content }).eq("id", editingAnnouncementId));
+    } else {
+      ({ error } = await supabase.from("announcements").insert({ label, title, content }));
+    }
+    if (error) throw error;
+    const wasEditing = !!editingAnnouncementId;
+    resetAnnouncementForm();
+    setMessage("announcement-form-message", wasEditing ? "Announcement updated successfully." : "Announcement published successfully.");
+    await Promise.all([loadAdminAnnouncements(), loadPublicAnnouncements()]);
+  } catch (error) {
+    setMessage("announcement-form-message", error.message || "Could not save announcement.", true);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function handleAnnouncementListClick(event) {
+  const button = event.target.closest("button[data-announcement-action]");
+  if (!button) return;
+  const id = button.dataset.id;
+  if (button.dataset.announcementAction === "edit") {
+    beginAnnouncementEdit(id);
+    return;
+  }
+  if (button.dataset.announcementAction === "delete") {
+    const item = announcementCache.find(entry => entry.id === id);
+    if (!item || !confirm(`Delete announcement "${item.title}"? This action cannot be undone.`)) return;
+    button.disabled = true;
+    try {
+      await requireAdminSession();
+      const { error } = await supabase.from("announcements").delete().eq("id", id);
+      if (error) throw error;
+      if (editingAnnouncementId === id) resetAnnouncementForm();
+      await Promise.all([loadAdminAnnouncements(), loadPublicAnnouncements()]);
+      setMessage("announcement-form-message", "Announcement deleted successfully.");
+    } catch (error) {
+      setMessage("announcement-form-message", error.message || "Could not delete announcement.", true);
+    } finally {
+      button.disabled = false;
+    }
+  }
+}
+
+async function handleAdminLogin(event) {
+  event.preventDefault();
+  const button = document.getElementById("login-submit");
+  button.disabled = true;
+  setMessage("login-message", "Signing in...");
+  const email = document.getElementById("admin-email").value.trim();
+  const password = document.getElementById("admin-password").value;
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    if (!data.user || data.user.id !== ADMIN_UID) {
+      await supabase.auth.signOut();
+      throw new Error("This account is not authorized to access the Luma Studio Admin Dashboard.");
+    }
+    currentAdmin = data.user;
+    document.getElementById("admin-password").value = "";
+    setMessage("login-message", "Login successful.");
+    showPage("admin-dashboard");
+    await loadAdminDashboard();
+  } catch (error) {
+    setMessage("login-message", error.message || "Login failed. Check your email and password.", true);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function handlePasswordResetRequest(event) {
+  event.preventDefault();
+  const button = document.getElementById("reset-request-submit");
+  button.disabled = true;
+  setMessage("reset-message", "Sending password reset email...");
+  const email = document.getElementById("reset-email").value.trim();
+  try {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: SITE_URL });
+    if (error) throw error;
+    setMessage("reset-message", "If this email belongs to an account, a password reset link has been sent. Check your inbox and spam folder.");
+  } catch (error) {
+    setMessage("reset-message", error.message || "Could not send password reset email.", true);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function handlePasswordUpdate(event) {
+  event.preventDefault();
+  const button = document.getElementById("reset-password-submit");
+  button.disabled = true;
+  setMessage("reset-message", "Updating password...");
+  const password = document.getElementById("new-admin-password").value;
+  const confirmPassword = document.getElementById("confirm-admin-password").value;
+  try {
+    const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError) throw sessionError;
+    if (!sessionData.session || sessionData.session.user.id !== ADMIN_UID) {
+      throw new Error("This recovery link is not for the authorized administrator account, or it has expired. Request a new link.");
+    }
+    if (password.length < 8) throw new Error("Password must contain at least 8 characters.");
+    if (password !== confirmPassword) throw new Error("The two passwords do not match.");
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) throw error;
+    document.getElementById("reset-password-form").reset();
+    await supabase.auth.signOut();
+    currentAdmin = null;
+    setMessage("reset-message", "Password updated successfully. You can now sign in with your new password.");
+    document.getElementById("reset-request-form").classList.remove("hidden");
+    document.getElementById("reset-password-form").classList.add("hidden");
+    document.getElementById("reset-heading").textContent = "Password Updated";
+    document.getElementById("reset-description").textContent = "Your administrator password has been changed. Return to Admin Login to sign in.";
+    if (window.history && window.history.replaceState) window.history.replaceState({}, document.title, SITE_URL);
+  } catch (error) {
+    setMessage("reset-message", error.message || "Could not update password.", true);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function handleAdminLogout() {
+  await supabase.auth.signOut();
+  currentAdmin = null;
+  resetMemberForm();
+  resetAnnouncementForm();
+  showPage("home");
+}
+
+function showRecoveryForm() {
+  document.getElementById("reset-request-form").classList.add("hidden");
+  document.getElementById("reset-password-form").classList.remove("hidden");
+  document.getElementById("reset-heading").textContent = "Choose a New Password";
+  document.getElementById("reset-description").textContent = "Enter and confirm your new administrator password.";
+  setMessage("reset-message", "Recovery link verified. Choose a new password.");
+  showPage("admin-reset");
+}
+
+function isRecoveryUrl() {
+  return window.location.hash.includes("type=recovery") || new URLSearchParams(window.location.search).get("type") === "recovery";
+}
+
+function bindEvents() {
+  document.getElementById("admin-login-form").addEventListener("submit", handleAdminLogin);
+  document.getElementById("reset-request-form").addEventListener("submit", handlePasswordResetRequest);
+  document.getElementById("reset-password-form").addEventListener("submit", handlePasswordUpdate);
+  document.getElementById("member-form").addEventListener("submit", handleMemberSubmit);
+  document.getElementById("announcement-form").addEventListener("submit", handleAnnouncementSubmit);
+  document.getElementById("admin-members-list").addEventListener("click", handleMemberListClick);
+  document.getElementById("admin-announcements-list").addEventListener("click", handleAnnouncementListClick);
+  document.getElementById("member-cancel-edit").addEventListener("click", resetMemberForm);
+  document.getElementById("announcement-cancel-edit").addEventListener("click", resetAnnouncementForm);
+  document.getElementById("admin-logout").addEventListener("click", handleAdminLogout);
+}
+
+async function initializeApp() {
+  bindEvents();
+  await Promise.all([loadPublicTeam(), loadPublicAnnouncements()]);
+
+  supabase.auth.onAuthStateChange((event, session) => {
+    // Defer Supabase calls out of the auth callback to avoid blocking the auth lock.
+    setTimeout(async () => {
+      if (event === "PASSWORD_RECOVERY") {
+        if (session && session.user.id === ADMIN_UID) {
+          currentAdmin = session.user;
+          showRecoveryForm();
+        } else {
+          currentAdmin = null;
+          setMessage("reset-message", "This recovery link is not for the authorized administrator account.", true);
+          showPage("admin-reset");
+        }
+        return;
+      }
+      if (session && session.user.id === ADMIN_UID) {
+        currentAdmin = session.user;
+        if (document.getElementById("admin-dashboard").classList.contains("active")) {
+          await loadAdminDashboard();
+        }
+      } else if (session && session.user.id !== ADMIN_UID) {
+        await supabase.auth.signOut();
+        currentAdmin = null;
+      } else if (!session) {
+        currentAdmin = null;
+      }
+    }, 0);
+  });
+
+  const { data, error } = await supabase.auth.getSession();
+  if (error) console.error("Auth session check error:", error.message);
+  if (data && data.session) {
+    if (data.session.user.id === ADMIN_UID) {
+      currentAdmin = data.session.user;
+      if (isRecoveryUrl()) showRecoveryForm();
+    } else {
+      await supabase.auth.signOut();
+      currentAdmin = null;
+    }
+  } else if (isRecoveryUrl()) {
+    showPage("admin-reset");
+    setMessage("reset-message", "The recovery session could not be verified. Please request a new password reset link.", true);
+  }
+}
+
+initializeApp();
+</script>
 </body>
 </html>
